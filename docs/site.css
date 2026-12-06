@@ -29,7 +29,7 @@ nav a:hover, .text-link:hover { color: var(--indigo); }
 .repo-link { padding: 0 16px; border: 1px solid var(--rule); border-radius: 24px; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); align-items: center; gap: clamp(48px, 6vw, 96px); padding-block: 52px 76px; }
 .hero-copy { padding-block: 10px; }
-h1 { font-size: clamp(49px, 5.5vw, 77px); line-height: 1.13; letter-spacing: -.055em; font-weight: 740; }
+h1 { font-size: clamp(36px, 4vw, 55px); line-height: 1.22; letter-spacing: -.04em; font-weight: 740; text-wrap: balance; }
 h1 span { color: var(--indigo); }
 .intro { margin-top: 26px; max-width: 30em; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.85; color: var(--muted); }
 .actions { margin-top: 30px; display: flex; align-items: center; flex-wrap: wrap; column-gap: 24px; row-gap: 8px; }
@@ -82,7 +82,7 @@ details p { padding: 0 32px 21px 0; }
 @media (max-width: 900px) {
   .wrap { width: calc(100% - 56px); }
   .hero { gap: 32px; padding-block: 36px 48px; }
-  h1 { font-size: clamp(46px, 6.2vw, 61px); }
+  h1 { font-size: clamp(31px, 4.2vw, 42px); }
   .feature-grid article { padding-inline: 20px; }
   .intro { font-size: 16px; }
 }
@@ -95,7 +95,7 @@ details p { padding: 0 32px 21px 0; }
   .repo-link { border: 0; padding: 0; }
   .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 38px 40px; }
   .hero-copy { padding: 0; }
-  h1 { font-size: clamp(48px, 10vw, 64px); }
+  h1 { font-size: clamp(29px, 8.4vw, 44px); }
   .intro { margin-top: 18px; }
   .actions { margin-top: 23px; column-gap: 20px; }
   .compatibility { margin-top: 12px; }
