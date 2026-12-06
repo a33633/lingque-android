@@ -2,7 +2,7 @@
 
 **学校通知太分散？把重要消息整理成待办，让该记住的事有个着落。**
 
-[下载最新版 APK](https://github.com/a33633/shixun-android/releases/latest) · [查看每版更新](https://github.com/a33633/shixun-android/releases) · [反馈问题与建议](https://github.com/a33633/shixun-android/issues)
+[拾讯官方网站](https://a33633.github.io/shixun-android/) · [下载最新版 APK](https://github.com/a33633/shixun-android/releases/latest) · [查看每版更新](https://github.com/a33633/shixun-android/releases) · [反馈问题与建议](https://github.com/a33633/shixun-android/issues)
 
 ## 为什么做这个软件
 
