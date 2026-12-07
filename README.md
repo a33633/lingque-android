@@ -4,7 +4,7 @@
 
 铃雀待办是一款 Android 效率工具，会从微信、QQ、钉钉、学习通等自选应用的通知里，找出需要你处理或记住的事。有开始或截止时间就安排提醒，没有日期的重要信息也能留下。点开一条待办，可以按时间顺序核对来源应用和原通知。
 
-[下载 Android 版](https://github.com/a33633/lingque-android/releases/latest) · [全部版本](https://github.com/a33633/lingque-android/releases) · [问题反馈](https://github.com/a33633/lingque-android/issues)
+[官方网站](https://a33633.github.io/lingque-android/) · [下载 Android 版](https://github.com/a33633/lingque-android/releases/latest) · [全部版本](https://github.com/a33633/lingque-android/releases) · [问题反馈](https://github.com/a33633/lingque-android/issues)
 
 我最初做这个工具，是因为上大学后常常要在几个群和学习平台里来回找通知。后来发现，项目群里的会议改期、客户发来的材料要求，也会遇到同样的问题。现在可以按自己的工作、学习或生活习惯选择消息来源和筛选规则。
 
