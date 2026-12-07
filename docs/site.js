@@ -9,6 +9,11 @@
   const brandIcon = document.getElementById("brand-icon");
   const skip = document.getElementById("skip-arrival");
   const replay = document.querySelector("[data-replay-intro]");
+  const replayFace = document.createElement("span");
+  replayFace.className = "replay-face";
+  replayFace.setAttribute("aria-hidden", "true");
+  replayFace.append(...Array.from(replay.childNodes, node => node.cloneNode(true)));
+  skip.append(replayFace);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const q = selector => arrival.querySelector(selector);
 
@@ -204,8 +209,8 @@
     const dx = to.left + to.width / 2 - from.left - from.width / 2;
     const dy = to.top + to.height / 2 - from.top - from.height / 2;
     return [
-      {transform: "translate(0,0) scale(1)", opacity: 1},
-      {transform: "translate(" + dx + "px," + dy + "px) scale(.72)", opacity: 0}
+      {transform: "translate3d(0,0,0)"},
+      {transform: "translate3d(" + dx + "px," + dy + "px,0)"}
     ];
   }
 
@@ -222,11 +227,15 @@
     }
 
     const depart = play("flight", flyer, flightFrames(), dockEnd);
-    run.skipMotion = play("skip-handoff", skip, skipFrames(), 760, dockEnd - 760, "cubic-bezier(.4,0,.22,1)");
-    play("replay-handoff", replay, [
-      {opacity: 0, transform: "scale(.84)"},
+    run.skipMotion = play("skip-handoff", skip, skipFrames(), 1400, dockEnd - 1400, "cubic-bezier(.42,0,.24,1)");
+    play("skip-face", skip.querySelector(".skip-face"), [
+      {opacity: 1, transform: "scale(1)"},
+      {opacity: 0, transform: "scale(.65)"}
+    ], 840, dockEnd - 1220, "ease-in-out");
+    play("replay-handoff", replayFace, [
+      {opacity: 0, transform: "scale(.78)"},
       {opacity: 1, transform: "scale(1)"}
-    ], 430, dockEnd - 430, "ease-out");
+    ], 880, dockEnd - 970, "ease-in-out");
 
     // Distance haze: far away the bird emerges softly from mountain mist, then sharpens.
     play("haze", q(".arrival-bird"), [

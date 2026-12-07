@@ -8,6 +8,11 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body,body *{-webkit-tap-highlight-color:transparent}
+#main[tabindex="-1"]:focus{outline:none}
+@media (hover:none) and (pointer:coarse){
+  :where(button,a,summary,label[for]):active{filter:brightness(.94)}
+}
 img,svg,a{-webkit-user-drag:none}
 ::selection{background:#c4ebda;color:#0f2f29}
 body{
@@ -357,10 +362,10 @@ details[open]>summary::after{transform:translateY(-15%) rotate(225deg);border-co
 .arrival-sheen{overflow:hidden}
 .arrival-glint{position:absolute;inset:-15% 28%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);opacity:0}
 .arrival-controls{position:absolute;z-index:2;top:max(.95rem,env(safe-area-inset-top));right:max(var(--gutter),env(safe-area-inset-right))}
-#skip-arrival{min-height:2.5rem;display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .88rem;border:1px solid rgba(66,100,79,.22);border-radius:100vmax;background:rgba(245,248,242,.68);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#355947;font-size:.84rem;transition:background .25s,border-color .25s}
-#skip-arrival:hover{background:#e7efe3;border-color:rgba(66,100,79,.36)}
-#skip-arrival .ui-icon{width:.96rem;height:.96rem;transition:transform .3s}
-#skip-arrival:hover .ui-icon{transform:translateX(2px)}
+#skip-arrival{position:relative;display:grid;place-items:center;padding:0;border:0;background:transparent;border-radius:100vmax}
+.skip-face{min-height:2.5rem;display:inline-flex;align-items:center;gap:.35rem;padding:.32rem .88rem;border:1px solid rgba(66,100,79,.22);border-radius:100vmax;background:rgba(245,248,242,.68);color:#355947;font-size:.84rem}
+@media(hover:hover){#skip-arrival:hover .skip-face{background:#e7efe3;border-color:rgba(66,100,79,.36)}}
+.skip-face .ui-icon{width:.96rem;height:.96rem}
 
 /* ---------- Reveal: seamless top-down wave ---------- */
 .rv :is(.mast .brand span,.mast nav a,.hero h1,.hero-copy>p:first-child,.hero-copy .actions,.hero-copy .compat,.folio,.product-copy>h2,.product-copy>.lede,.index-list>div,.phone-figure,.guide>div:first-child,.questions details,.footer):not(.in){
@@ -370,12 +375,14 @@ details[open]>summary::after{transform:translateY(-15%) rotate(225deg);border-co
 .rv .mast nav a,.rv .mast .brand span{--rv-y:-10px;--rv-blur:2}
 
 /* Replay belongs to the first screen and scrolls with the hero. */
-.intro-replay{
+.intro-replay,.replay-face{
   position:absolute;inset-block-start:.15rem;inset-inline-end:0;display:inline-flex;align-items:center;
   gap:.3rem;min-height:2.5rem;padding:.25rem .4rem;border:0;background:transparent;
   color:#405e52;font-size:.78rem;line-height:1.2;
 }
 .intro-replay:hover{color:var(--accent)}
+.arrival-controls .replay-face{inset:auto;grid-area:1/1;align-self:center;justify-self:center;width:max-content;opacity:0;pointer-events:none}
+.skip-face{grid-area:1/1}
 .arrival-pending .intro-replay{visibility:hidden}
 .arrival-playing:not(.arrival-landed) .intro-replay{opacity:0;pointer-events:none}
 .intro-replay[hidden]{display:none}
