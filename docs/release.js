@@ -1,6 +1,6 @@
 // The HTML link opens the latest release even if the API is unavailable.
 async function showLatestDownload() {
-  const repo = "a33633/shixun-android";
+  const repo = "a33633/lingque-android";
   const response = await fetch("https://api.github.com/repos/" + repo + "/releases/latest", {
     credentials: "omit",
     referrerPolicy: "no-referrer"
