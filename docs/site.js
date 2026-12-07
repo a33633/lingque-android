@@ -281,7 +281,11 @@
       {opacity: 0}
     ], span, shadowFrom);
     play("icon", q(".arrival-icon"), [{opacity: 0}, {opacity: 1}], 300, morphEnd, "ease-in-out");
-    play("transfer", q(".arrival-drawing"), [{opacity: 1}, {opacity: 0}], 180, morphEnd + 140);
+    const transferStart = morphEnd + 140;
+    play("transfer", q(".arrival-origin"), [
+      {opacity: 1, visibility: "visible"},
+      {opacity: 0, visibility: "hidden"}
+    ], dockStart - transferStart, transferStart, "ease-out");
     play("glint", q(".arrival-glint"), [
       {opacity: 0, transform: "translateX(-120%) skewX(-18deg)"},
       {opacity: 1, offset: .3},

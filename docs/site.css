@@ -1,6 +1,6 @@
 /* Editorial青绿 layout — same palette, centered stage, continuous top-down cadence. */
 :root{
-  color-scheme:light;--page:#f5f8f2;--ink:#17332e;--muted:#4d655c;--accent:#007f72;--rule:#ccd9ce;
+  color-scheme:only light;--page:#f5f8f2;--ink:#17332e;--muted:#4d655c;--accent:#007f72;--rule:#ccd9ce;
   --board:#16433b;--on-board:#eef8ed;--on-board-muted:#b7d1c4;--stock:#fff8e9;
   --gutter:clamp(1.1rem,5.5vw,5.5rem);--measure:74rem;
   font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
@@ -347,7 +347,7 @@ details[open]>summary::after{transform:translateY(-15%) rotate(225deg);border-co
 }
 .arrival-landscape img:not([src]){visibility:hidden}
 .arrival-anchor{position:relative;width:clamp(8.5rem,25vmin,13.5rem);aspect-ratio:1;pointer-events:none}
-.arrival-flyer,.arrival-flyer>*,.arrival-plate,.arrival-bird{position:absolute;inset:0;display:block;width:100%;height:100%}
+.arrival-flyer,.arrival-flyer>*,.arrival-origin>*,.arrival-plate,.arrival-bird{position:absolute;inset:0;display:block;width:100%;height:100%}
 .arrival-flyer{transform-origin:center;will-change:transform}
 .arrival-icon{will-change:transform,opacity;border-radius:21%}
 .arrival-playing .trail path,.arrival-playing .seal img{animation-play-state:paused}

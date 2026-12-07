@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="darkreader-lock">
   <meta name="theme-color" content="#F5F8F2">
   <title>铃雀待办-一款将重要消息整理成待办的效率工具</title>
   <meta name="description" content="铃雀待办从微信、QQ、钉钉、学习通等自选应用的通知中提取重要事项，整理成待办并按时提醒。支持本地识别或自选在线模型，适用于 Android 7.0 及以上。">
@@ -53,8 +55,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./site.css?v=212-glide">
-  <script defer src="./site.js?v=212-glide"></script><script defer src="./release.js"></script>
+  <link rel="stylesheet" href="./site.css?v=212-clear-dock">
+  <script defer src="./site.js?v=212-clear-dock"></script><script defer src="./release.js"></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://a33633.github.io/lingque-android/#app","name":"铃雀待办","alternateName":["拾讯","Lingque Todo"],"url":"https://a33633.github.io/lingque-android/","description":"将自选应用中的重要消息整理为待办与提醒。","operatingSystem":"Android 7.0 及以上","applicationCategory":"ProductivityApplication","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"downloadUrl":"https://github.com/a33633/lingque-android/releases/latest","image":"https://a33633.github.io/lingque-android/icon.png","screenshot":"https://a33633.github.io/lingque-android/lingque-home.webp","sameAs":["https://github.com/a33633/lingque-android"]}</script>
 </head>
 <body>
@@ -64,7 +66,7 @@
       <img data-src="./ink-hills.svg" alt="" decoding="async">
     </picture>
     <div class="arrival-controls"><button id="skip-arrival" type="button" aria-label="跳过开场动画"><span class="skip-face">跳过<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button></div>
-    <div class="arrival-anchor" aria-hidden="true"><div class="arrival-flyer"><span class="arrival-ripple"></span><span class="arrival-ripple"></span><span class="arrival-shadow"></span><div class="arrival-drawing">
+    <div class="arrival-anchor" aria-hidden="true"><div class="arrival-flyer"><div class="arrival-origin"><span class="arrival-ripple"></span><span class="arrival-ripple"></span><span class="arrival-shadow"></span><div class="arrival-drawing">
     <svg class="arrival-plate" viewBox="0 0 125.4 125.4" focusable="false">
       <defs>
         <clipPath id="tile-edge"><path d="M26 0H99.4Q125.4 0 125.4 26V99.4Q125.4 125.4 99.4 125.4H26Q0 125.4 0 99.4V26Q0 0 26 0Z"/></clipPath>
@@ -78,7 +80,7 @@
 <path d="M57.9 52.3 C62 47.1 66.1 44 71.5 44.2 C77 44.3 81.1 47.4 83.2 52.1 Q83.6 53.2 84.8 54.2 Q88 56.7 90.2 60 Q87 58.1 85 58.1 C81 58.6 77.4 62.1 75.4 67 C72.3 75.7 65.5 82.6 55.7 84.1 C50 85 45.7 83.8 42.2 83.8 C31.8 83.6 22.4 89.8 13.7 97.5 Q21.6 85.5 32.5 79.8 Q20.1 81.1 11.3 85.4 C19 79.1 25.4 77.6 32.7 74.6 Q38.3 72.4 41.7 68.4 C27.9 65 18.5 54.9 15.6 40 C23.4 49.2 32.9 53.5 44.9 54.3 Q50.5 54.4 57.9 52.3 Z" fill="#075E59"/>
 <g class="arrival-wing"><path d="M14.3 16.6 C25.1 31.7 37 36.1 47.7 42.3 C52.5 45.1 55.8 48.4 57.9 52.3 Q56.6 56 51 57.3 Q48.2 56.2 44.9 54.3 C25.4 49.3 14.3 39.6 13.4 26.6 Q13 21.1 14.3 16.6 Z" fill="#075E59"/></g>
 <path d="M36.5 81.2 C48.6 77 56.3 71.9 62.1 64.4 C67.8 57.3 73.3 55 78.7 55.3 Q81.1 55.3 83.4 56.5 C78.9 57.9 76.6 61.6 75.4 67 C71.8 76.4 64.8 80.5 55.2 81.9 Q48.2 83.1 36.5 81.2 Z" fill="#A5E6D0"/>
-</g></svg></div><img class="arrival-icon" src="./icon.png" width="192" height="192" alt=""><span class="arrival-sheen"><span class="arrival-glint"></span></span></div></div>
+</g></svg></div><span class="arrival-sheen"><span class="arrival-glint"></span></span></div><img class="arrival-icon" src="./icon.png" width="192" height="192" alt=""></div></div>
   </div>
   <div id="site">
     <a class="skip-content" href="#main">跳到正文</a>
