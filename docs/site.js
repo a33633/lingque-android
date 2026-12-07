@@ -8,6 +8,7 @@
   const flyer = arrival.querySelector(".arrival-flyer");
   const brandIcon = document.getElementById("brand-icon");
   const skip = document.getElementById("skip-arrival");
+  const replay = document.querySelector("[data-replay-intro]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const q = selector => arrival.querySelector(selector);
 
@@ -32,6 +33,13 @@
   }
 
   clearTimeout(window.revealTimeout);
+
+  for (const type of ["copy", "cut", "contextmenu", "dragstart"]) {
+    document.addEventListener(type, event => {
+      if (event.target.closest?.('textarea, input:not([type="radio"]), [contenteditable="true"]')) return;
+      event.preventDefault();
+    });
+  }
 
   /* ---------- Sticky header subtle elevation on scroll ---------- */
   if (mastBar) {
@@ -190,6 +198,17 @@
     return approach.concat(hover, dock);
   }
 
+  function skipFrames() {
+    const from = skip.parentElement.getBoundingClientRect();
+    const to = replay.getBoundingClientRect();
+    const dx = to.left + to.width / 2 - from.left - from.width / 2;
+    const dy = to.top + to.height / 2 - from.top - from.height / 2;
+    return [
+      {transform: "translate(0,0) scale(1)", opacity: 1},
+      {transform: "translate(" + dx + "px," + dy + "px) scale(.72)", opacity: 0}
+    ];
+  }
+
   function animateArrival(run) {
     root.classList.remove("arrival-pending");
     root.classList.add("arrival-playing");
@@ -203,6 +222,11 @@
     }
 
     const depart = play("flight", flyer, flightFrames(), dockEnd);
+    run.skipMotion = play("skip-handoff", skip, skipFrames(), 760, dockEnd - 760, "cubic-bezier(.4,0,.22,1)");
+    play("replay-handoff", replay, [
+      {opacity: 0, transform: "scale(.84)"},
+      {opacity: 1, transform: "scale(1)"}
+    ], 430, dockEnd - 430, "ease-out");
 
     // Distance haze: far away the bird emerges softly from mountain mist, then sharpens.
     play("haze", q(".arrival-bird"), [
@@ -278,7 +302,7 @@
 
     if (window.ResizeObserver) {
       run.observer = new ResizeObserver(scheduleRetarget);
-      for (const item of [anchor, brandIcon, site.querySelector(".mast")]) run.observer.observe(item);
+      for (const item of [anchor, brandIcon, site.querySelector(".mast"), replay]) run.observer.observe(item);
     }
     depart.finished.then(() => {
       if (active !== run) return;
@@ -305,7 +329,10 @@
     if (!run?.flight || run.resizeFrame || root.classList.contains("arrival-landed")) return;
     run.resizeFrame = requestAnimationFrame(() => {
       run.resizeFrame = 0;
-      if (active === run && !root.classList.contains("arrival-landed")) run.flight.effect.setKeyframes(flightFrames());
+      if (active === run && !root.classList.contains("arrival-landed")) {
+        run.flight.effect.setKeyframes(flightFrames());
+        run.skipMotion.effect.setKeyframes(skipFrames());
+      }
     });
   }
 
@@ -345,7 +372,6 @@
   skip.addEventListener("click", () => cleanArrival(true));
   const localReview = root.hasAttribute("data-local-preview") || location.protocol === "file:" ||
     ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-  const replay = document.querySelector("[data-replay-intro]");
   if (flyer.animate) {
     replay.hidden = false;
     replay.addEventListener("click", () => beginArrival(true));
