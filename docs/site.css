@@ -110,6 +110,9 @@ nav .ui-icon,.quiet-link .ui-icon{width:.92rem;height:.92rem;transition:transfor
 }
 .hero .quiet-link:hover{background:#eaf2e9;border-color:#93b5a2;color:var(--accent);transform:translateY(-2px)}
 .hero .release-history{min-height:2.75rem;padding-inline:.5rem;border:0;background:transparent}
+#backup-download[aria-disabled=true]{cursor:progress}
+.download-status{margin-top:.5rem;font-size:.82rem;color:var(--muted)}
+.download-status:empty{display:none}
 .compat{
   display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.2rem;
   margin-top:.95rem;padding:.26rem .85rem;border-radius:100vmax;
