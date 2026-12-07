@@ -21,21 +21,11 @@
   // 0 → 3400: bird approaches from the distant ridge with decelerating wingbeats
   // 3250 → 4100: tile & ripples bloom around the bird, morphing seamlessly into the app icon
   // 4450 → 6150: icon glides slowly to the top-left brand slot while the static hills dissolve
-  // 5350 → ... : content cascades downward from header → hero → demo → sections without any pause
   const approachEnd = 3400;
   const morphStart = 3250, morphEnd = 4100;
   const dockStart = 4450, dockEnd = 6150;
-  const revealLead = 5350;
   let active = null;
   let landscapeReady;
-  // Start reveal via Web Animations timeline so it stays synchronized with the flight in both real time and virtual time.
-  function scheduleSyncedReveal(run, origin) {
-    const cue = arrival.animate([{opacity: 1}, {opacity: 1}], {duration: revealLead, fill: "none"});
-    cue.id = "lingque-reveal-cue";
-    if (origin !== null) cue.startTime = origin;
-    run.animations.push(cue);
-    cue.finished.then(() => { if (active === run) startReveal(0, 84); }, () => {});
-  }
 
   clearTimeout(window.revealTimeout);
 
@@ -67,12 +57,9 @@
   function show(el, delay) {
     el.classList.add("in");
     if (el.animate) {
-      const y = parseFloat(getComputedStyle(el).getPropertyValue("--rv-y")) || -18;
-      const blur = parseFloat(getComputedStyle(el).getPropertyValue("--rv-blur"));
-      const b = Number.isFinite(blur) ? blur : 4;
       const anim = el.animate([
-        {opacity: 0, transform: "translate3d(0," + y + "px,0)", filter: b ? "blur(" + b + "px)" : "none"},
-        {opacity: 1, transform: "translate3d(0,0,0)", filter: b ? "blur(0px)" : "none"}
+        {opacity: 0, transform: "translate3d(0,var(--rv-y,-18px),0)"},
+        {opacity: 1, transform: "translate3d(0,0,0)"}
       ], {duration: 880, delay: Math.round(delay), easing: "cubic-bezier(.22,.61,.36,1)", fill: "backwards"});
       if (document.timeline && document.timeline.currentTime !== null) {
         anim.startTime = document.timeline.currentTime;
@@ -136,14 +123,12 @@
       const previous = active;
       active = null;
       clearTimeout(previous.timeout);
-      clearTimeout(previous.revealTimer);
       clearTimeout(previous.assetTimeout);
       cancelAnimationFrame(previous.resizeFrame);
       previous.observer?.disconnect();
       previous.animations.forEach(animation => animation.cancel());
     }
     root.classList.remove("arrival-pending", "arrival-playing", "arrival-landed");
-    root.style.removeProperty("--arrival-gutter");
     site.removeAttribute("inert");
     if (reveal) startReveal(40, 76);
     if (moveFocus) {
@@ -153,7 +138,6 @@
     }
   }
 
-  const smoother = t => t * t * t * (10 + t * (6 * t - 15));
   function cubic(a, b, c, d, t) {
     const s = 1 - t;
     return s * s * s * a + 3 * s * s * t * b + 3 * s * t * t * c + t * t * t * d;
@@ -161,14 +145,9 @@
   const samples = (count, make) => Array.from({length: count + 1}, (_, i) => make(i / count));
   const fixed = n => n.toFixed(3);
 
-  // One continuous transform track: perspective approach → brief poise as icon → smooth arc into top-left brand slot.
-  function flightFrames() {
+  function approachFrames() {
     const stage = arrival.getBoundingClientRect();
-    const home = brandIcon.getBoundingClientRect();
     const center = anchor.getBoundingClientRect();
-    const dx = home.left + home.width / 2 - center.left - center.width / 2;
-    const dy = home.top + home.height / 2 - center.top - center.height / 2;
-    const dockScale = home.width / center.width;
     const w = stage.width, h = stage.height;
     const far = Math.max(.032, 9 / center.width);
     const path = [[-.27 * w, -.04 * h], [-.2 * w, -.19 * h], [-.04 * w, -.14 * h], [0, 0]];
@@ -186,21 +165,27 @@
       const [nx, ny] = at(Math.min(1, e + .015));
       const heading = Math.atan2(ny - y, nx - x || .001) * 180 / Math.PI;
       const size = Math.pow(far, 1 - e);
-      return pose(t * approachEnd / dockEnd, x, y, size, heading * .42 * (1 - e * e * e));
+      return pose(t * approachEnd / dockStart, x, y, size, heading * .42 * (1 - e * e * e));
     });
     // Gentle breathing hover while morphing so motion never freezes dead between approach and dock.
     const hover = samples(16, t => {
-      const s = Math.sin(Math.PI * t);
-      return pose((approachEnd + t * (dockStart - approachEnd)) / dockEnd, 0, -3.5 * s, 1 + .018 * s, 0);
-    }).slice(1, -1);
-    const dock = samples(84, t => {
-      const p = smoother(t);
-      const x = cubic(0, .1 * dx, .74 * dx, dx, p);
-      const y = cubic(0, .56 * dy, 1.02 * dy, dy, p);
-      const size = Math.exp(Math.log(dockScale) * p);
-      return pose((dockStart + t * (dockEnd - dockStart)) / dockEnd, x, y, size, -4.2 * Math.sin(Math.PI * p));
+      const s = Math.sin(Math.PI * t) ** 2;
+      return pose((approachEnd + t * (dockStart - approachEnd)) / dockStart, 0, -3.5 * s, 1 + .018 * s, 0);
+    }).slice(1);
+    return approach.concat(hover);
+  }
+
+  // Only the decoded icon travels. The wings, shadows and ink ripples stay at the takeoff point.
+  function dockFrames() {
+    const from = anchor.getBoundingClientRect(), to = brandIcon.getBoundingClientRect();
+    const dx = to.left + to.width / 2 - from.left - from.width / 2;
+    const dy = to.top + to.height / 2 - from.top - from.height / 2;
+    return samples(16, p => {
+      const x = dx * p;
+      const y = dy * (p + .18 * Math.sin(Math.PI * p));
+      const size = Math.pow(to.width / from.width, p);
+      return {offset: p, transform: "translate3d(" + fixed(x) + "px," + fixed(y) + "px,0) scale(" + size + ")"};
     });
-    return approach.concat(hover, dock);
   }
 
   function skipFrames() {
@@ -226,7 +211,9 @@
       return motion;
     }
 
-    const depart = play("flight", flyer, flightFrames(), dockEnd);
+    run.flight = play("flight", flyer, approachFrames(), dockStart);
+    const depart = run.dock = play("dock", q(".arrival-icon"), dockFrames(),
+      dockEnd - dockStart, dockStart, "cubic-bezier(.4,0,.2,1)");
     run.skipMotion = play("skip-handoff", skip, skipFrames(), 1400, dockEnd - 1400, "cubic-bezier(.42,0,.24,1)");
     play("skip-face", skip.querySelector(".skip-face"), [
       {opacity: 1, transform: "scale(1)"},
@@ -276,8 +263,8 @@
     play("mark-fit", q(".arrival-bird"), [{transform: "scale(1)"}, {transform: "scale(.855)"}], morphEnd - morphStart, morphStart, "cubic-bezier(.45,0,.2,1)");
     play("paper-edge", q(".arrival-sheet path"), [{strokeOpacity: 1}, {strokeOpacity: 0}], 580, morphStart);
     play("plate", q(".arrival-plate"), [
-      {opacity: 1, clipPath: "circle(0% at 47% 46%)", transform: "scale(.92)"},
-      {opacity: 1, clipPath: "circle(76% at 47% 46%)", transform: "scale(1)"}
+      {opacity: 0, transform: "scale(.88)"},
+      {opacity: 1, transform: "scale(1)"}
     ], 860, morphStart + 70, "cubic-bezier(.55,0,.2,1)");
     arrival.querySelectorAll(".arrival-ripple").forEach((ring, i) => {
       play("ripple-" + i, ring, [
@@ -294,20 +281,16 @@
       {opacity: 0}
     ], span, shadowFrom);
     play("icon", q(".arrival-icon"), [{opacity: 0}, {opacity: 1}], 300, morphEnd, "ease-in-out");
-    play("transfer", q(".arrival-drawing"), [{opacity: 1}, {opacity: 0}], 140, morphEnd + 260);
+    play("transfer", q(".arrival-drawing"), [{opacity: 1}, {opacity: 0}], 180, morphEnd + 140);
     play("glint", q(".arrival-glint"), [
       {opacity: 0, transform: "translateX(-120%) skewX(-18deg)"},
       {opacity: 1, offset: .3},
       {opacity: 0, transform: "translateX(120%) skewX(-18deg)"}
-    ], 820, morphEnd + 180, "cubic-bezier(.4,0,.3,1)");
+    ], 460, morphEnd - 170, "cubic-bezier(.4,0,.3,1)");
 
     // Static mountain backdrop stays completely motionless and dissolves smoothly into the page,
-    // allowing the top-down content cascade to begin *during* the final glide for seamless continuity.
+    // The text reveal starts after the icon has docked.
     play("landscape", q(".arrival-landscape"), [{opacity: 1}, {opacity: 0}], 1300, dockStart + 80, "cubic-bezier(.38,0,.32,1)");
-
-    run.flight = depart;
-    scheduleSyncedReveal(run, origin);
-    run.revealTimer = setTimeout(() => { if (active === run) startReveal(0, 84); }, revealLead + 80);
 
     if (window.ResizeObserver) {
       run.observer = new ResizeObserver(scheduleRetarget);
@@ -326,10 +309,9 @@
     const freezeAt = localReview && new URLSearchParams(location.search).get("intro-at");
     if (freezeAt !== null && freezeAt !== false && freezeAt !== "") {
       const at = +freezeAt;
-      clearTimeout(run.revealTimer);
       clearTimeout(run.timeout);
       run.animations.forEach(animation => { animation.pause(); animation.currentTime = at; });
-      if (at >= revealLead) startReveal(0, 84);
+      if (at >= dockEnd) startReveal(0, 84);
     }
   }
 
@@ -339,7 +321,8 @@
     run.resizeFrame = requestAnimationFrame(() => {
       run.resizeFrame = 0;
       if (active === run && !root.classList.contains("arrival-landed")) {
-        run.flight.effect.setKeyframes(flightFrames());
+        if (run.flight.playState !== "finished") run.flight.effect.setKeyframes(approachFrames());
+        run.dock.effect.setKeyframes(dockFrames());
         run.skipMotion.effect.setKeyframes(skipFrames());
       }
     });
@@ -357,8 +340,6 @@
     }
     const run = {animations: [], resizeFrame: 0};
     active = run;
-    const scrollbar = Math.max(0, window.innerWidth - site.getBoundingClientRect().width);
-    root.style.setProperty("--arrival-gutter", scrollbar + "px");
     root.classList.add("arrival-pending");
     site.setAttribute("inert", "");
     if (replay) {
