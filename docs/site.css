@@ -111,6 +111,28 @@ nav .ui-icon,.quiet-link .ui-icon{width:.92rem;height:.92rem;transition:transfor
 .hero .quiet-link:hover{background:#eaf2e9;border-color:#93b5a2;color:var(--accent);transform:translateY(-2px)}
 .hero .release-history{min-height:2.75rem;padding-inline:.5rem;border:0;background:transparent}
 #backup-download[aria-disabled=true]{cursor:progress}
+.backup-action{position:relative}
+.backup-tip{
+  position:absolute;z-index:2;inset-inline-end:0;bottom:calc(100% + .8rem);
+  width:max-content;max-width:min(15rem,calc(100vw - 3rem));padding:.58rem .85rem;
+  color:var(--on-board);background:var(--board);border-radius:.7rem;
+  font-size:.84rem;font-weight:560;line-height:1.5;text-align:center;
+  box-shadow:0 6px 20px rgba(22,67,59,.20);pointer-events:none;
+  animation:backup-tip-enter .24s ease-out, backup-tip-bob 1.8s .24s ease-in-out 5;
+}
+.backup-tip:empty{display:none}
+.backup-tip::after{
+  content:"";position:absolute;top:100%;inset-inline-end:2rem;
+  border:.45rem solid transparent;border-bottom:0;border-top:.55rem solid var(--board);
+}
+@keyframes backup-tip-enter{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes backup-tip-bob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-5px)}
+}
 .download-status{margin-top:.5rem;font-size:.82rem;color:var(--muted)}
 .download-status:empty{display:none}
 .compat{

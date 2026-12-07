@@ -4,6 +4,7 @@ const primaryDownload = document.getElementById("download");
 const backupDownload = document.getElementById("backup-download");
 const backupLabel = backupDownload.querySelector("span");
 const backupStatus = document.getElementById("backup-status");
+const backupTip = document.getElementById("backup-tip");
 const mirrors = ["https://gh-proxy.org/", "https://gh-proxy.com/"];
 const apkType = "application/vnd.android.package-archive";
 const bundledApk = {
@@ -14,6 +15,11 @@ const bundledApk = {
 };
 const bundledVersion = bundledApk.name.slice("shixun-".length, -".apk".length);
 bundledApk.url = releaseRoot + "/download/v" + bundledVersion + "/" + bundledApk.name;
+
+primaryDownload.addEventListener("click", () => {
+  backupTip.textContent = "下载失败或速度缓慢请使用备用下载";
+  backupDownload.setAttribute("aria-describedby", backupTip.id);
+});
 
 async function fetchReleaseJson(url) {
   const controller = new AbortController();
@@ -103,6 +109,8 @@ const latestApk = loadLatestApk().catch(() => null).then(apk => apk ?? bundledAp
 let savedApkUrl;
 
 backupDownload.addEventListener("click", async event => {
+  backupTip.textContent = "";
+  backupDownload.removeAttribute("aria-describedby");
   if (!window.crypto?.subtle || !window.ReadableStream || savedApkUrl ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
