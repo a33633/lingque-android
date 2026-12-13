@@ -8,6 +8,8 @@
   <meta name="theme-color" content="#F5F8F2">
   <title>铃雀待办-一款将重要消息整理成待办的效率工具</title>
   <meta name="description" content="铃雀待办从微信、QQ、钉钉、学习通等自选应用的通知中提取重要事项，整理成待办并按时提醒。支持本地识别或自选在线模型，适用于 Android 7.0 及以上。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="sitemap" type="application/xml" href="https://a33633.github.io/lingque-android/sitemap.xml">
   <link rel="canonical" href="https://a33633.github.io/lingque-android/">
   <link rel="icon" href="./icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./icon.png">
@@ -57,13 +59,13 @@
   </script>
   <link rel="stylesheet" href="./site.css?v=214-download-strip">
   <script defer src="./site.js?v=212-clear-dock"></script><script defer src="./release.js?v=214-download-tip"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://a33633.github.io/lingque-android/#app","name":"铃雀待办","alternateName":["拾讯","Lingque Todo"],"url":"https://a33633.github.io/lingque-android/","description":"将自选应用中的重要消息整理为待办与提醒。","operatingSystem":"Android 7.0 及以上","applicationCategory":"ProductivityApplication","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"downloadUrl":"https://github.com/a33633/lingque-android/releases/latest","image":"https://a33633.github.io/lingque-android/icon.png","screenshot":"https://a33633.github.io/lingque-android/lingque-home.webp","sameAs":["https://github.com/a33633/lingque-android"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://a33633.github.io/lingque-android/#app","name":"铃雀待办","alternateName":["拾讯","Lingque Todo"],"url":"https://a33633.github.io/lingque-android/","description":"铃雀待办是一款 Android 效率工具，从自选应用的通知中提取待办并按时提醒，也支持导入文字、截图、文件和管理课程表。","operatingSystem":"Android 7.0 及以上","applicationCategory":"ProductivityApplication","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"downloadUrl":"https://github.com/a33633/lingque-android/releases/latest","image":"https://a33633.github.io/lingque-android/icon.png","screenshot":"https://a33633.github.io/lingque-android/lingque-home.webp","sameAs":["https://github.com/a33633/lingque-android"],"softwareVersion":"2.4.1","dateModified":"2026-12-14"}</script>
 </head>
 <body>
   <div class="arrival" id="arrival" role="region" aria-label="铃雀入场动画">
     <picture class="arrival-landscape" aria-hidden="true">
       <source media="(max-aspect-ratio: 4/5)" data-srcset="./ink-hills-portrait.svg">
-      <img data-src="./ink-hills.svg" alt="" decoding="async">
+      <img data-src="./ink-hills.svg" alt="开场动画中的青山轮廓" aria-hidden="true" decoding="async">
     </picture>
     <div class="arrival-controls"><button id="skip-arrival" type="button" aria-label="跳过开场动画"><span class="skip-face">跳过<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span></button></div>
     <div class="arrival-anchor" aria-hidden="true"><div class="arrival-flyer"><div class="arrival-origin"><span class="arrival-ripple"></span><span class="arrival-ripple"></span><span class="arrival-shadow"></span><div class="arrival-drawing">
@@ -80,24 +82,24 @@
 <path d="M57.9 52.3 C62 47.1 66.1 44 71.5 44.2 C77 44.3 81.1 47.4 83.2 52.1 Q83.6 53.2 84.8 54.2 Q88 56.7 90.2 60 Q87 58.1 85 58.1 C81 58.6 77.4 62.1 75.4 67 C72.3 75.7 65.5 82.6 55.7 84.1 C50 85 45.7 83.8 42.2 83.8 C31.8 83.6 22.4 89.8 13.7 97.5 Q21.6 85.5 32.5 79.8 Q20.1 81.1 11.3 85.4 C19 79.1 25.4 77.6 32.7 74.6 Q38.3 72.4 41.7 68.4 C27.9 65 18.5 54.9 15.6 40 C23.4 49.2 32.9 53.5 44.9 54.3 Q50.5 54.4 57.9 52.3 Z" fill="#075E59"/>
 <g class="arrival-wing"><path d="M14.3 16.6 C25.1 31.7 37 36.1 47.7 42.3 C52.5 45.1 55.8 48.4 57.9 52.3 Q56.6 56 51 57.3 Q48.2 56.2 44.9 54.3 C25.4 49.3 14.3 39.6 13.4 26.6 Q13 21.1 14.3 16.6 Z" fill="#075E59"/></g>
 <path d="M36.5 81.2 C48.6 77 56.3 71.9 62.1 64.4 C67.8 57.3 73.3 55 78.7 55.3 Q81.1 55.3 83.4 56.5 C78.9 57.9 76.6 61.6 75.4 67 C71.8 76.4 64.8 80.5 55.2 81.9 Q48.2 83.1 36.5 81.2 Z" fill="#A5E6D0"/>
-</g></svg></div><span class="arrival-sheen"><span class="arrival-glint"></span></span></div><img class="arrival-icon" src="./icon.png" width="192" height="192" alt=""></div></div>
+</g></svg></div><span class="arrival-sheen"><span class="arrival-glint"></span></span></div><img class="arrival-icon" src="./icon.png" width="192" height="192" alt="铃雀衔着待办清单的应用图标" aria-hidden="true"></div></div>
   </div>
   <div id="site">
     <a class="skip-content" href="#main">跳到正文</a>
     <div class="mast-bar"><header class="mast wrap">
-      <a class="brand" href="#top" aria-label="铃雀待办首页"><img id="brand-icon" src="./icon.png" alt="" width="36" height="36"><span data-intro-part="mast">铃雀待办</span></a>
+      <a class="brand" href="#top" aria-label="铃雀待办首页"><img id="brand-icon" src="./icon.png" alt="铃雀待办应用图标" aria-hidden="true" width="36" height="36"><span data-intro-part="mast">铃雀待办</span></a>
       <nav aria-label="主导航" data-intro-part="mast"><a href="#demo">演示</a><a href="#product">应用首页</a><a href="#guide">指南</a><a href="https://github.com/a33633/lingque-android" class="github">GitHub <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11"/></svg></a></nav>
     </header></div>
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <button class="intro-replay" data-replay-intro type="button" hidden title="重新播放开场动画" aria-label="重新播放开场动画"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5a8.2 8.2 0 1 1 .7 5.1M3.5 4.5v6h6"/></svg>重播开场</button>
         <h1 id="hero-title" data-intro-part="title">把重要消息<br><em>整理成待办<span>。</span></em></h1>
-        <div class="hero-copy" data-intro-part="copy"><p>从微信、QQ、钉钉、学习通等应用收下重要通知。有时间就提醒，没有日期也能留在清单里。</p>
+        <div class="hero-copy" data-intro-part="copy"><p>铃雀待办从微信、QQ、钉钉、学习通等应用筛选重要通知。有时间就提醒，没日期也能留在清单里。</p>
           <div class="actions">
             <a class="download" id="download" href="https://github.com/a33633/lingque-android/releases/latest" target="_blank" rel="noopener"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></svg>下载 Android 版</a>
             <div class="backup-action">
-              <a class="quiet-link" id="backup-download" href="./shixun-2.4.0.apk" download="shixun-2.4.0.apk"
-                 data-apk-size="1649604" data-apk-sha256="0716b5f95906e937b96727088debd6be4a0939945982c6c0bc3356b72db2ae4f">
+              <a class="quiet-link" id="backup-download" href="./shixun-2.4.1.apk" download="shixun-2.4.1.apk"
+                 data-apk-size="1653700" data-apk-sha256="87bc50c4efcb4f474d09c54f2fe063b5a4ba9cf27eaa389cb42877e7a2d02fe2">
                 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m13 3-9 11h7l-1 7 10-11h-7l1-7z"/></svg><span>备用下载</span>
               </a>
             </div>
@@ -115,24 +117,24 @@
         <div class="folio-head"><h2 id="demo-title">通知整理演示</h2><div class="tabs"><label id="label-meeting" for="tab-meeting">会议改期</label><label id="label-course" for="tab-course">提交作业</label><label id="label-signup" for="tab-signup">活动报名</label></div></div>
         <section class="delivery" id="panel-meeting" aria-labelledby="label-meeting">
   <div class="incoming"><h3>原通知</h3><ol><li><div class="msg-meta"><span>微信 <span class="separator">/</span> 项目组</span><time>09:10</time></div><p>5 月 20 日下午两点做需求评审，麻烦提前过一遍方案。</p></li><li><div class="msg-meta"><span>钉钉 <span class="separator">/</span> 项目组</span><time>09:26</time></div><p>刚才说的需求评审改到下午三点，地点还是 B 会议室。</p></li></ol></div>
-  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt=""></span></div>
+  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt="铃雀将会议改期通知整理成待办" aria-hidden="true"></span></div>
   <article class="ticket"><div class="ticket-top"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span class="ticket-state">待办</span></div><h3>参加需求评审</h3><p>会前阅读方案，地点在 B 会议室。</p><div class="ticket-time"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>5 月 20 日 · 15:00</span></div><div class="ticket-foot"><span>2 条原通知</span><button type="button" class="complete js-only" aria-label="标记完成：参加需求评审" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg><span>标记完成</span></button></div></article>
   </section>
 <section class="delivery" id="panel-course" aria-labelledby="label-course">
   <div class="incoming"><h3>原通知</h3><ol><li><div class="msg-meta"><span>微信 <span class="separator">/</span> 设计基础班</span><time>16:15</time></div><p>这周的版式练习交到学习通，注意提交格式。</p></li><li><div class="msg-meta"><span>学习通 <span class="separator">/</span> 设计基础</span><time>16:32</time></div><p>版式练习请导出为 PDF，于 5 月 22 日 18:00 前提交。</p></li></ol></div>
-  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt=""></span></div>
+  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt="铃雀从作业通知中提取截止时间" aria-hidden="true"></span></div>
   <article class="ticket"><div class="ticket-top"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span class="ticket-state">待办</span></div><h3>提交版式练习</h3><p>把练习导出成 PDF，上传到学习通。</p><div class="ticket-time"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>5 月 22 日 · 18:00 截止</span></div><div class="ticket-foot"><span>2 条原通知</span><button type="button" class="complete js-only" aria-label="标记完成：提交版式练习" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12 5 5L20 6"/></svg><span>标记完成</span></button></div></article>
   </section>
 <section class="delivery" id="panel-signup" aria-labelledby="label-signup">
   <div class="incoming"><h3>原通知</h3><ol><li><div class="msg-meta"><span>QQ <span class="separator">/</span> 周末志愿者群</span><time>11:05</time></div><p>周六一起去河畔做清洁，自愿参加。想来的朋友请在 5 月 22 日晚八点前填群里的报名表。</p></li></ol></div>
-  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt=""></span></div>
+  <div class="journey" aria-hidden="true"><svg class="trail" viewBox="0 0 150 65" preserveAspectRatio="none"><path d="M0 49 C38 48 38 8 75 13 S105 48 149 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="2 7" stroke-linecap="round"/></svg><span class="seal"><img src="./sparrow.svg" width="62" height="55" alt="铃雀将报名通知整理为待确认事项" aria-hidden="true"></span></div>
   <article class="ticket signup-ticket">
     <input class="sr-only" type="radio" name="signup-choice" id="signup-yes"><input class="sr-only" type="radio" name="signup-choice" id="signup-no"><div class="ticket-top"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span class="ticket-state" role="status"><span class="decision-pending">待确认</span><span class="decision-yes">已加入待办</span><span class="decision-no">已忽略</span></span></div><h3>河畔清洁活动报名</h3><p><span class="decision-pending">要把报名这件事加入你的待办吗？</span><span class="decision-yes">记得在截止前填写群里的报名表。</span><span class="decision-no">这次活动已跳过。</span></p><div class="ticket-time"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM14 3v5h5"/></svg><span>5 月 22 日 · 20:00 报名截止</span></div><div class="ticket-foot"><span>1 条原通知</span><div class="signup-actions"><label for="signup-yes">参加</label><label for="signup-no">不参加</label></div></div></article>
   </section>
         <p id="demo-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
       </section>
       <section class="product wrap" id="product" data-intro-part="product" aria-labelledby="product-title">
-        <div class="product-copy"><h2 id="product-title">打开铃雀之后</h2><p class="lede">首页放着今天的待办和课程。点进一条任务，还能顺着时间找到它来自哪条通知。</p>
+        <div class="product-copy"><h2 id="product-title">打开铃雀待办之后</h2><p class="lede">首页放着今天的待办和课程。点进一条任务，还能顺着时间找到它来自哪条通知。</p>
           <dl class="index-list">
             <div><dt>消息从哪里来</dt><dd>自行选择应用、群和联系人，控制哪些通知参与识别。</dd></div>
             <div><dt>事情有了变化</dt><dd>改期和补充可以更新原待办，拿不准的改动会留给你确认。</dd></div>
@@ -144,14 +146,15 @@
       <section class="guide wrap" id="guide" data-intro-part="guide" aria-labelledby="guide-title">
         <div><h2 id="guide-title">开始使用</h2><a class="quiet-link feedback" href="https://github.com/a33633/lingque-android/issues">反馈问题 <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M7 6h11v11"/></svg></a></div>
         <div class="questions">
-          <details open><summary>第一次打开，需要做什么？</summary><p>安装 APK 后，跟随引导开启通知使用权、无障碍服务和提醒权限，选择想关注的来源应用。Shizuku 可以按需开启。</p></details>
+          <details open><summary>第一次打开，需要做什么？</summary><p>下载铃雀待办 Android 安装包（APK）后，选择自动整理或手动添加。自动整理需要按引导授权并选择来源应用。只想导入文字、截图或文件时，可选手动添加。</p></details>
           <details><summary>本地识别和在线识别怎么选？</summary><p>本地模式直接在手机上按规则识别。在线模式需配置自己的模型服务与 API Key，相关通知和上下文会发送给你选择的服务商，费用由服务商决定。</p></details>
           <details><summary>通知只显示「收到一条新消息」怎么办？</summary><p>可以在来源应用中开启通知详情。如果系统通知里仍没有正文，也可以手动把完整文字或截图导入铃雀。</p></details>
+          <details><summary>同一件事收到多次通知怎么办？</summary><p>开启上下文关联后，铃雀待办会对照原通知，将能明确对应的补充消息并入原待办。点开详情，可按时间查看原文，核对最新安排。</p></details>
           <details><summary>以前安装的「拾讯」能覆盖更新吗？</summary><p>本项目从 v2.1.1 起更名为「铃雀待办」，沿用原安装包签名，已安装本项目旧版的用户可以覆盖更新。</p></details>
         </div>
       </section>
     </main>
-    <footer class="footer wrap" data-intro-part="footer"><a class="brand" href="#top"><img src="./icon.png" width="26" height="26" alt="">铃雀待办</a></footer>
+    <footer class="footer wrap" data-intro-part="footer"><a class="brand" href="#top"><img src="./icon.png" width="26" height="26" alt="铃雀待办标志" aria-hidden="true">铃雀待办</a></footer>
   </div>
 </body>
 </html>
